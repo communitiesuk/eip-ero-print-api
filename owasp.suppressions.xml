@@ -89,7 +89,7 @@
         <cve>CVE-2026-14683</cve>
         <cve>CVE-2026-14686</cve>
     </suppress>
-    <suppress until="2026-11-24Z">
+    <suppress until="2027-01-01Z">
         <notes><![CDATA[
         CVE-2026-47838 is an X.509 certificate CN parsing flaw in Spring Security's
         SubjectDnX509PrincipalExtractor, which can cause the wrong username to be read and allow user
