@@ -34,6 +34,7 @@ extra["springCloudAwsVersion"] = "4.1.0"
 // EROPSPT-801 - Pinned versions brought in by springboot - if updating springboot, check if these are still needed.
 extra["tomcat.version"] = "11.0.29"
 extra["logback.version"] = "1.6.5"
+extra["hibernate.version"] = "7.4.17.Final"
 
 allOpen {
     annotations("jakarta.persistence.Entity", "jakarta.persistence.MappedSuperclass", "jakarta.persistence.Embedabble")
