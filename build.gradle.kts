@@ -123,7 +123,7 @@ dependencies {
     implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:7.11.0")
 
     // OpenPDF
-    // Dependabot may suggest upgrading to >v3, versions from 2.1 onwards require Java 21 which we do not use.
+    // TODO: EROPSPT-822 Dependabot may suggest upgrading to >v3, versions from 2.1 onwards require Java 21 which we do not use.
     implementation("com.github.librepdf:openpdf:2.0.3")
 
     // caching
