@@ -1,4 +1,6 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jlleitschuh.gradle.ktlint.tasks.KtLintCheckTask
 import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
@@ -153,11 +155,15 @@ dependencies {
     testImplementation("com.fasterxml.jackson.core:jackson-core:2.23.0")
 }
 
+@OptIn(ExperimentalKotlinGradlePluginApi::class)
 kotlin {
     compilerOptions {
         freeCompilerArgs = listOf("-Xjsr305=strict")
         jvmTarget = JvmTarget.JVM_17
     }
+
+    // Kotlin 2.5.0 enables the unused return value checker by default, we disable this for tests.
+    returnValueCheckerModeForTests = ReturnValueCheckerMode.Disabled
 }
 
 tasks.withType<KotlinCompile> {
