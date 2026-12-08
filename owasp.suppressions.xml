@@ -110,7 +110,7 @@
         <packageUrl regex="true">^pkg:maven/org\.springframework\.security/spring\-security\-.*@.*$</packageUrl>
         <cve>CVE-2026-47838</cve>
     </suppress>
-    <suppress until="2026-12-01Z">
+    <suppress until="2027-03-01Z">
         <notes><![CDATA[
         FALSE POSITIVE: we are already on a fixed version. CVE-2026-47842 is a deterministic AES/CBC
         encryption flaw in Spring Security's AesBytesEncryptor (all-zero IV). The advisory
