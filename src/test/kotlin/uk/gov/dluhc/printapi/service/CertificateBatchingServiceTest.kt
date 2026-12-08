@@ -165,7 +165,7 @@ internal class CertificateBatchingServiceTest {
 
         // Then
         assertThat(batches).hasSize(3)
-        batches.map { (id, items) ->
+        batches.forEach { (id, items) ->
             assert(items.all { it.status == ASSIGNED_TO_BATCH })
             assert(items.all { it.printRequests[0].batchId == id })
         }
