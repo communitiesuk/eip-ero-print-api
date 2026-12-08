@@ -69,11 +69,11 @@ dependencies {
     kapt("org.mapstruct:mapstruct-processor:1.6.3")
 
     // internal libs
-    implementation("uk.gov.dluhc:logging-library:4.6.0")
-    implementation("uk.gov.dluhc:bank-holidays-data-client-library:2.7.0")
-    implementation("uk.gov.dluhc:messaging-support-library:3.8.0")
-    implementation("uk.gov.dluhc:email-client:1.5.2")
-    implementation("uk.gov.dluhc:internal-auth-library:2.7.0")
+    implementation("uk.gov.dluhc:logging-library:4.7.0")
+    implementation("uk.gov.dluhc:bank-holidays-data-client-library:2.8.0")
+    implementation("uk.gov.dluhc:messaging-support-library:3.9.0")
+    implementation("uk.gov.dluhc:email-client:1.6.0")
+    implementation("uk.gov.dluhc:internal-auth-library:2.8.0")
 
     // api
     implementation("org.springframework.boot:spring-boot-starter-actuator")
