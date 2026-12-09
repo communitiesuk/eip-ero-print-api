@@ -29,6 +29,7 @@ import org.springframework.integration.sftp.session.SftpRemoteFileTemplate
 import org.springframework.integration.support.MessageBuilder
 import org.springframework.test.context.ActiveProfiles
 import org.springframework.test.web.reactive.server.WebTestClient
+import org.testcontainers.mysql.MySQLContainer
 import software.amazon.awssdk.services.s3.S3Client
 import software.amazon.awssdk.services.s3.model.GetObjectRequest
 import software.amazon.awssdk.services.s3.model.GetObjectTaggingRequest
@@ -242,7 +243,7 @@ internal abstract class IntegrationTest {
     }
 
     companion object {
-        val mysqlContainerConfiguration: MySQLContainerConfiguration = MySQLContainerConfiguration.getInstance()
+        val mysqlContainerConfiguration: MySQLContainer = MySQLContainerConfiguration.getInstance()
         val localStackContainer = LocalStackContainerConfiguration.getInstance()
         val sftpContainer = SftpContainerConfiguration.getInstance()
         const val LOCAL_SFTP_OUTBOUND_TEST_DIRECTORY = "src/test/resources/sftp/local/OutBound"
