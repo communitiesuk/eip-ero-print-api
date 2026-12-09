@@ -1,17 +1,17 @@
 package uk.gov.dluhc.printapi.config
 
-import org.testcontainers.containers.MySQLContainer
+import org.testcontainers.mysql.MySQLContainer
 
-class MySQLContainerConfiguration : MySQLContainer<MySQLContainerConfiguration>(MYSQL_IMAGE) {
+class MySQLContainerConfiguration : MySQLContainer(MYSQL_IMAGE) {
     companion object {
         private const val MYSQL_IMAGE = "mysql:8.2"
         private const val DATABASE = "print_application"
         private const val USER = "root"
         private const val PASSWORD = "password"
         private const val DATASOURCE_URL = "spring.datasource.url"
-        private var container: MySQLContainerConfiguration? = null
+        private var container: MySQLContainer? = null
 
-        fun getInstance(): MySQLContainerConfiguration {
+        fun getInstance(): MySQLContainer {
             if (container == null) {
                 container = MySQLContainerConfiguration().withDatabaseName(DATABASE)
                     .withUsername(USER)

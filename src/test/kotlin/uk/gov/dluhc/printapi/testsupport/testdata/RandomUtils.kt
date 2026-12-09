@@ -67,7 +67,7 @@ fun aValidFirstName(): String = faker.name().firstName()
 
 fun aValidSurname(): String = faker.name().lastName()
 
-fun aValidUserId(): String = faker.internet().username()
+fun aValidUserId(): String = faker.credentials().username()
 
 fun aValidDeliveryName(): String = faker.name().fullName()
 

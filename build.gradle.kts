@@ -1,4 +1,6 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jlleitschuh.gradle.ktlint.tasks.KtLintCheckTask
 import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
@@ -9,11 +11,11 @@ import java.lang.ProcessBuilder.Redirect
 plugins {
     id("org.springframework.boot") version "4.1.3"
     id("io.spring.dependency-management") version "1.1.7"
-    kotlin("jvm") version "2.4.21"
-    kotlin("kapt") version "2.4.21"
-    kotlin("plugin.spring") version "2.4.21"
-    kotlin("plugin.jpa") version "2.4.21"
-    kotlin("plugin.allopen") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
+    kotlin("kapt") version "2.5.0"
+    kotlin("plugin.spring") version "2.5.0"
+    kotlin("plugin.jpa") version "2.5.0"
+    kotlin("plugin.allopen") version "2.5.0"
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
     id("org.openapi.generator") version "7.28.0"
     id("org.owasp.dependencycheck") version "13.0.0"
@@ -69,11 +71,11 @@ dependencies {
     kapt("org.mapstruct:mapstruct-processor:1.6.3")
 
     // internal libs
-    implementation("uk.gov.dluhc:logging-library:4.6.0")
-    implementation("uk.gov.dluhc:bank-holidays-data-client-library:2.7.0")
-    implementation("uk.gov.dluhc:messaging-support-library:3.8.0")
-    implementation("uk.gov.dluhc:email-client:1.5.2")
-    implementation("uk.gov.dluhc:internal-auth-library:2.7.0")
+    implementation("uk.gov.dluhc:logging-library:4.7.0")
+    implementation("uk.gov.dluhc:bank-holidays-data-client-library:2.8.0")
+    implementation("uk.gov.dluhc:messaging-support-library:3.9.0")
+    implementation("uk.gov.dluhc:email-client:1.6.0")
+    implementation("uk.gov.dluhc:internal-auth-library:2.8.0")
 
     // api
     implementation("org.springframework.boot:spring-boot-starter-actuator")
@@ -153,11 +155,15 @@ dependencies {
     testImplementation("com.fasterxml.jackson.core:jackson-core:2.23.0")
 }
 
+@OptIn(ExperimentalKotlinGradlePluginApi::class)
 kotlin {
     compilerOptions {
         freeCompilerArgs = listOf("-Xjsr305=strict")
         jvmTarget = JvmTarget.JVM_17
     }
+
+    // Kotlin 2.5.0 enables the unused return value checker by default, we disable this for tests.
+    returnValueCheckerModeForTests = ReturnValueCheckerMode.Disabled
 }
 
 tasks.withType<KotlinCompile> {

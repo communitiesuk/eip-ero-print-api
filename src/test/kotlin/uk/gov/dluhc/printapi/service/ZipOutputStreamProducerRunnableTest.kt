@@ -140,7 +140,7 @@ internal class ZipOutputStreamProducerRunnableTest {
         s3ResourceContents: String
     ) {
         doAnswer {
-            val responseTransformer = it.arguments[1] as ResponseTransformer<OutputStream, PipedOutputStream>
+            val responseTransformer = it.getArgument<ResponseTransformer<OutputStream, PipedOutputStream>>(1)
             val s3ResourceInputStream =
                 AbortableInputStream.create(ByteArrayInputStream(s3ResourceContents.encodeToByteArray()))
             responseTransformer.transform(zipOutputStream, s3ResourceInputStream)
