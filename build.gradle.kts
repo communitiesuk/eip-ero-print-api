@@ -98,6 +98,10 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webflux")
     implementation("org.springframework.boot:spring-boot-starter-liquibase")
     runtimeOnly("com.mysql:mysql-connector-j")
+    // AWS Advanced JDBC Wrapper (replaces the unsupported aws-mysql-jdbc). Requires software.amazon.awssdk:rds for IAM auth.
+    runtimeOnly("software.amazon.jdbc:aws-advanced-jdbc-wrapper:4.7.0")
+    // TODO EROPSPT-802: aws-mysql-jdbc is deprecated and only kept until the infra config has switched to
+    // software.amazon.jdbc.Driver / jdbc:aws-wrapper:mysql:// in all environments. Remove it afterwards.
     runtimeOnly("software.aws.rds:aws-mysql-jdbc:1.1.15")
     runtimeOnly("software.amazon.awssdk:rds")
 
