@@ -15,6 +15,8 @@ spring:
     username: ${MYSQL_USER}
     password: ${MYSQL_PASSWORD}
     hikari:
+      # Stops Hikari evicting connections that the AWS Advanced JDBC Wrapper's failover plugin has just recovered
+      exception-override-class-name: software.amazon.jdbc.util.HikariCPSQLException
       maximum-pool-size: 20 # max pool size and min-idle deliberately sized to cater for extreme volume and load
       minimum-idle: 10
 
