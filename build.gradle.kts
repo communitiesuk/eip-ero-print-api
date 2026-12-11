@@ -121,8 +121,8 @@ dependencies {
     implementation("org.mongodb:bson:5.15.0")
 
     // Scheduling
-    implementation("net.javacrumbs.shedlock:shedlock-spring:7.11.0")
-    implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:7.11.0")
+    implementation("net.javacrumbs.shedlock:shedlock-spring:7.12.0")
+    implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:7.12.0")
 
     // OpenPDF
     // TODO: EROPSPT-822 Dependabot may suggest upgrading to >v3, versions from 2.1 onwards require Java 21 which we do not use.
@@ -145,7 +145,7 @@ dependencies {
     testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
 
     testImplementation("org.wiremock:wiremock-standalone:3.13.2")
-    testImplementation("net.datafaker:datafaker:2.7.0")
+    testImplementation("net.datafaker:datafaker:3.0.0")
 
     // Libraries to support creating JWTs in tests
     testImplementation("io.jsonwebtoken:jjwt-impl:0.13.0")
