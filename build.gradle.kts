@@ -1,4 +1,6 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jlleitschuh.gradle.ktlint.tasks.KtLintCheckTask
 import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
@@ -9,11 +11,11 @@ import java.lang.ProcessBuilder.Redirect
 plugins {
     id("org.springframework.boot") version "4.1.3"
     id("io.spring.dependency-management") version "1.1.7"
-    kotlin("jvm") version "2.4.21"
-    kotlin("kapt") version "2.4.21"
-    kotlin("plugin.spring") version "2.4.21"
-    kotlin("plugin.jpa") version "2.4.21"
-    kotlin("plugin.allopen") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
+    kotlin("kapt") version "2.5.0"
+    kotlin("plugin.spring") version "2.5.0"
+    kotlin("plugin.jpa") version "2.5.0"
+    kotlin("plugin.allopen") version "2.5.0"
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
     id("org.openapi.generator") version "7.28.0"
     id("org.owasp.dependencycheck") version "13.0.0"
@@ -69,11 +71,11 @@ dependencies {
     kapt("org.mapstruct:mapstruct-processor:1.6.3")
 
     // internal libs
-    implementation("uk.gov.dluhc:logging-library:4.6.0")
-    implementation("uk.gov.dluhc:bank-holidays-data-client-library:2.7.0")
-    implementation("uk.gov.dluhc:messaging-support-library:3.8.0")
-    implementation("uk.gov.dluhc:email-client:1.5.2")
-    implementation("uk.gov.dluhc:internal-auth-library:2.7.0")
+    implementation("uk.gov.dluhc:logging-library:4.7.0")
+    implementation("uk.gov.dluhc:bank-holidays-data-client-library:2.8.0")
+    implementation("uk.gov.dluhc:messaging-support-library:3.9.0")
+    implementation("uk.gov.dluhc:email-client:1.6.0")
+    implementation("uk.gov.dluhc:internal-auth-library:2.8.0")
 
     // api
     implementation("org.springframework.boot:spring-boot-starter-actuator")
@@ -119,8 +121,8 @@ dependencies {
     implementation("org.mongodb:bson:5.15.0")
 
     // Scheduling
-    implementation("net.javacrumbs.shedlock:shedlock-spring:7.11.0")
-    implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:7.11.0")
+    implementation("net.javacrumbs.shedlock:shedlock-spring:7.12.0")
+    implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:7.12.0")
 
     // OpenPDF
     // TODO: EROPSPT-822 Dependabot may suggest upgrading to >v3, versions from 2.1 onwards require Java 21 which we do not use.
@@ -143,7 +145,7 @@ dependencies {
     testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
 
     testImplementation("org.wiremock:wiremock-standalone:3.13.2")
-    testImplementation("net.datafaker:datafaker:2.7.0")
+    testImplementation("net.datafaker:datafaker:3.0.0")
 
     // Libraries to support creating JWTs in tests
     testImplementation("io.jsonwebtoken:jjwt-impl:0.13.0")
@@ -153,11 +155,15 @@ dependencies {
     testImplementation("com.fasterxml.jackson.core:jackson-core:2.23.0")
 }
 
+@OptIn(ExperimentalKotlinGradlePluginApi::class)
 kotlin {
     compilerOptions {
         freeCompilerArgs = listOf("-Xjsr305=strict")
         jvmTarget = JvmTarget.JVM_17
     }
+
+    // Kotlin 2.5.0 enables the unused return value checker by default, we disable this for tests.
+    returnValueCheckerModeForTests = ReturnValueCheckerMode.Disabled
 }
 
 tasks.withType<KotlinCompile> {
