@@ -16,7 +16,7 @@ plugins {
     kotlin("plugin.spring") version "2.5.0"
     kotlin("plugin.jpa") version "2.5.0"
     kotlin("plugin.allopen") version "2.5.0"
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.0"
     id("org.openapi.generator") version "7.28.0"
     id("org.owasp.dependencycheck") version "13.0.0"
     id("org.jsonschema2dataclass") version "6.1.0"
@@ -118,7 +118,7 @@ dependencies {
     implementation("software.amazon.awssdk:ses")
 
     // mongo core datatypes, so that we can generate a Mongo ObjectId (a 12 byte/24 char hex string ID)
-    implementation("org.mongodb:bson:5.15.0")
+    implementation("org.mongodb:bson:5.16.0")
 
     // Scheduling
     implementation("net.javacrumbs.shedlock:shedlock-spring:7.12.0")
