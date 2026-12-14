@@ -38,6 +38,8 @@ extra["tomcat.version"] = "11.0.29"
 extra["logback.version"] = "1.6.5"
 extra["hibernate.version"] = "7.4.17.Final"
 extra["netty.version"] = "4.2.22.Final"
+extra["jackson-bom.version"] = "3.1.10"
+extra["jackson-2-bom.version"] = "2.23.1"
 
 allOpen {
     annotations("jakarta.persistence.Entity", "jakarta.persistence.MappedSuperclass", "jakarta.persistence.Embedabble")
@@ -60,12 +62,10 @@ repositories {
 dependencies {
     // framework
     implementation("org.jetbrains.kotlin:kotlin-reflect")
-    implementation("tools.jackson.module:jackson-module-kotlin:3.1.10")
-    implementation("tools.jackson.core:jackson-databind:3.1.10")
-    implementation("tools.jackson.core:jackson-core:3.1.10")
-    // Jackson 3.2.x requires jackson-annotations 2.22, but Spring Boot 4.1 manages 2.21
-    // Can be removed once Spring Boot manages 2.22+.
-    implementation("com.fasterxml.jackson.core:jackson-annotations:2.23")
+    implementation("tools.jackson.module:jackson-module-kotlin")
+    implementation("tools.jackson.core:jackson-databind")
+    implementation("tools.jackson.core:jackson-core")
+    implementation("com.fasterxml.jackson.core:jackson-annotations")
     implementation("io.github.oshai:kotlin-logging-jvm:8.0.7")
     implementation("org.apache.commons:commons-lang3:3.22.0")
     implementation("org.mapstruct:mapstruct:1.6.3")
