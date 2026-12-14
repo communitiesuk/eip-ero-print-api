@@ -139,4 +139,28 @@
         <packageUrl regex="true">^pkg:maven/org\.jetbrains\.kotlin/kotlin\-.*@(2\.2\.21|2\.4\.0)$</packageUrl>
         <cve>CVE-2026-53914</cve>
     </suppress>
+    <suppress until="2027-03-01Z">
+        <notes><![CDATA[
+        CVE-2026-102554 and CVE-2026-118042 are reported against com.google.guava:guava 33.3.1-jre. That
+        guava is shaded into kotlin-build-tools-impl and relocated to org.jetbrains.kotlin.com.google.common,
+        so dependency-check only finds it via the embedded META-INF/maven/com.google.guava/guava/pom.xml and
+        not as a resolved module. The version therefore cannot be pinned: com.google.guava:guava is never
+        resolved, and compileClasspath, runtimeClasspath and testRuntimeClasspath contain no guava at all. It
+        is present only on the Kotlin Gradle plugin's kotlinBuildToolsApiClasspath, kotlinCompilerClasspath
+        and kotlinAbiValidationCompatClasspath, so it is build time only and is not shipped.
+        Neither issue is reachable:
+        (1) CVE-2026-102554 is uncontrolled memory allocation in the readObject of CompactHashMap,
+            CompactHashSet and MapMakerInternalMap, which requires Java native deserialization of an
+            attacker-controlled stream. The compiler only deserializes its own incremental compilation
+            state and build cache.
+        (2) CVE-2026-118042 is hash flooding in HashBiMap and LinkedHashMultimap.ValueSet, which requires
+            attacker-supplied keys whose hashes collide. The keys here are identifiers from our own source.
+        Neither is remotely triggerable; an attacker would need local access with high privileges to tamper
+        with the build cache. Fixed upstream in guava 33.7.2 (CVE-2026-102554) and 33.8.0 (CVE-2026-118042).
+        REMOVE once the Kotlin Gradle plugin bundles guava 33.8.0 or later.
+        ]]></notes>
+        <packageUrl regex="true">^pkg:maven/com\.google\.guava/guava@33\.3\.1\-jre$</packageUrl>
+        <cve>CVE-2026-102554</cve>
+        <cve>CVE-2026-118042</cve>
+    </suppress>
 </suppressions>
