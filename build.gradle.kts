@@ -37,6 +37,7 @@ extra["springCloudAwsVersion"] = "4.1.0"
 extra["tomcat.version"] = "11.0.29"
 extra["logback.version"] = "1.6.5"
 extra["hibernate.version"] = "7.4.17.Final"
+extra["netty.version"] = "4.2.22.Final"
 
 allOpen {
     annotations("jakarta.persistence.Entity", "jakarta.persistence.MappedSuperclass", "jakarta.persistence.Embedabble")
@@ -71,11 +72,11 @@ dependencies {
     kapt("org.mapstruct:mapstruct-processor:1.6.3")
 
     // internal libs
-    implementation("uk.gov.dluhc:logging-library:4.7.0")
-    implementation("uk.gov.dluhc:bank-holidays-data-client-library:2.8.0")
-    implementation("uk.gov.dluhc:messaging-support-library:3.9.0")
-    implementation("uk.gov.dluhc:email-client:1.6.0")
-    implementation("uk.gov.dluhc:internal-auth-library:2.8.0")
+    implementation("uk.gov.dluhc:logging-library:4.8.0")
+    implementation("uk.gov.dluhc:bank-holidays-data-client-library:2.9.0")
+    implementation("uk.gov.dluhc:messaging-support-library:3.10.0")
+    implementation("uk.gov.dluhc:email-client:1.7.0")
+    implementation("uk.gov.dluhc:internal-auth-library:2.9.0")
 
     // api
     implementation("org.springframework.boot:spring-boot-starter-actuator")
