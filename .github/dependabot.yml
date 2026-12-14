@@ -17,6 +17,15 @@ updates:
       - dependency-name: "uk.gov.dluhc*"
       # TODO EROPSPT-822: Ignored until upgrade to Java 21
       - dependency-name: "com.github.librepdf:openpdf"
+      # EROPSPT-818: Hold jackson on the 3.1 and 2.21 LTS lines, allowing patch updates only.
+      - dependency-name: "tools.jackson.*"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-major"
+      - dependency-name: "com.fasterxml.jackson.*"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-major"
     groups:
       # Group all gradle security updates
       gradle-security-updates:
