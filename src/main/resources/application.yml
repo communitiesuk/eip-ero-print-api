@@ -30,6 +30,8 @@ spring:
         jdbc:
           batch_size: 50
         order_inserts: true
+        connection:
+          handling_mode: DELAYED_ACQUISITION_AND_RELEASE_AFTER_TRANSACTION
 
 sqs:
   maximum-number-of-concurrent-messages: 5
