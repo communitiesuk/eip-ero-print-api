@@ -119,7 +119,7 @@ dependencies {
     implementation("software.amazon.awssdk:ses")
 
     // mongo core datatypes, so that we can generate a Mongo ObjectId (a 12 byte/24 char hex string ID)
-    implementation("org.mongodb:bson:5.15.0")
+    implementation("org.mongodb:bson:5.16.0")
 
     // Scheduling
     implementation("net.javacrumbs.shedlock:shedlock-spring:7.12.0")
