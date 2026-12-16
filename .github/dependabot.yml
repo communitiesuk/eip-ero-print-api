@@ -17,6 +17,8 @@ updates:
       - dependency-name: "uk.gov.dluhc*"
       # TODO EROPSPT-822: Ignored until upgrade to Java 21
       - dependency-name: "com.github.librepdf:openpdf"
+      # TODO EROPSPT-786: Remove once migrating to ktfmt
+      - dependency-name: "org.jlleitschuh.gradle.ktlint"
       # EROPSPT-818: Hold jackson on the 3.1 and 2.21 LTS lines, allowing patch updates only.
       - dependency-name: "tools.jackson.*"
         update-types:
